@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Strategic Mgmt of MNCs</title>
+<title>Strategic Management of Multinational Corporations</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -31,7 +31,7 @@ tailwind.config = {
 .dark ::-webkit-scrollbar-thumb { background: #475569; }
 </style>
 </head>
-<body class="selection:bg-[#004030] selection:text-white dark:selection:bg-[#D8C3A5] dark:selection:text-[#004030]">
+<body class="selection:bg-[#004030] selection:text-white dark:selection:bg-[#D8C3A5] dark:selection:text-[#004030] overflow-x-hidden">
 <div id="root"></div>
 
 <script type="text/babel">
@@ -53,6 +53,10 @@ const IconLayout = ({ size = 24, className = "" }) => <svg xmlns="http://www.w3.
 const IconBookOpen = ({ size = 24, className = "" }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>;
 const IconGlobe = ({ size = 24, className = "" }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>;
 const IconHome = ({ size = 24, className = "" }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>;
+const IconEye = ({ size = 24, className = "" }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>;
+const IconEyeOff = ({ size = 24, className = "" }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>;
+const IconUser = ({ size = 24, className = "" }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>;
+const IconLogOut = ({ size = 24, className = "" }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>;
 
 /* ─── 課程資料 ─── */
 const courseModules = [
@@ -60,16 +64,16 @@ const courseModules = [
   { id: "W2", titleEn: "Fundamentals for Self-Directed Learning", titleZh: "自主學習基礎", url: "https://lolopodcast.github.io/Thinking-Upgrader/" },
   { id: "W3", titleEn: "Superior Performance and the Nature of Strategy", titleZh: "卓越績效與策略本質", url: "https://lolopodcast.github.io/SMMC-LN1-The-Basics-of-Strategy/" },
   { id: "W4", titleEn: "V-P-C Framework and Business Model", titleZh: "V-P-C架構與商業模式", url: "https://lolopodcast.github.io/SMMC-LN2-VPC-Framework-Business-Model/" },
-  { id: "W5", titleEn: "External - Macro Environment and Industry Analysis", titleZh: "外部環境：總體環境與產業分析", url: "https://lolopodcast.github.io/SMMC-LN3-Environment-Industry-Analysis/" },
-  { id: "W6", titleEn: "External - Competitive Dynamics and Co-opetition", titleZh: "外部環境：動態競爭與競合", url: "https://lolopodcast.github.io/SMMC-LN4-Co-opetitive-Dynamics/#" },
-  { id: "W7", titleEn: "Internal - Resources and Capabilities of the Firm", titleZh: "內部環境：企業資源與能力", url: "https://lolopodcast.github.io/SMMC-LN5-Resource-Based-View-of-the-Firm/" },
-  { id: "W8", titleEn: "Internal - Dynamic Capabilities and Org. Learning", titleZh: "內部環境：動態能力與組織學習", url: "https://lolopodcast.github.io/SMMC-LN6-Dynamic-Capabilities-and-Organizational-Learning/" },
+  { id: "W5", titleEn: "External - Macro Environment and Industry Analysis", titleZh: "外部分析：總體環境與產業分析", url: "https://lolopodcast.github.io/SMMC-LN3-Environment-Industry-Analysis/" },
+  { id: "W6", titleEn: "External - Competitive Dynamics and Co-opetition", titleZh: "外部分析：動態競爭與競合", url: "https://lolopodcast.github.io/SMMC-LN4-Co-opetitive-Dynamics/#" },
+  { id: "W7", titleEn: "Internal - Resources and Capabilities of the Firm", titleZh: "內部評估：企業資源與能力", url: "https://lolopodcast.github.io/SMMC-LN5-Resource-Based-View-of-the-Firm/" },
+  { id: "W8", titleEn: "Internal - Dynamic Capabilities and Org. Learning", titleZh: "內部評估：動態能力與組織學習", url: "https://lolopodcast.github.io/SMMC-LN6-Dynamic-Capabilities-and-Organizational-Learning/" },
   { id: "W9", titleEn: "Midterm Review and Personal Strategy", titleZh: "期中回顧與個人策略", url: "https://lolopodcast.github.io/Motivation-Transformation-System/" },
   { id: "W10", titleEn: "Business Strategy - Competitive Advantages", titleZh: "事業策略：競爭優勢", url: "https://lolopodcast.github.io/SMMC-LN7-Sources-of-Competitive-Advantages/" },
   { id: "W11", titleEn: "Business Strategy - Tech Innov Mgmt and Entrep", titleZh: "事業策略：科技創新管理與創業", url: "https://lolopodcast.github.io/SMMC-LN8-Tech-Innov-Mgmt-Entp/" },
   { id: "W12", titleEn: "Corporate Strategy - Vertical Integration", titleZh: "集團策略：垂直整合", url: "https://lolopodcast.github.io/SMMC-LN9-Corp-Strategy---Vertical-Integration/" },
   { id: "W13", titleEn: "Corporate Strategy - Product Diversification", titleZh: "集團策略：產品多角化", url: "https://lolopodcast.github.io/SMMC-LN10-Corp-Strategy---Product-Diversification/" },
-  { id: "W14", titleEn: "Corporate Strategy - Geographical Expansion", titleZh: "集團策略：地理擴張", url: "https://lolopodcast.github.io/SMMC-LN11-Corp-Strategy---Geographical-Expansion/" },
+  { id: "W14", titleEn: "Corporate Strategy - Geographical Expansion", titleZh: "集團策略：地理區域擴張", url: "https://lolopodcast.github.io/SMMC-LN11-Corp-Strategy---Geographical-Expansion/" },
   { id: "W15", titleEn: "Strategic Alliance vs. Mergers & Acquisitions", titleZh: "策略聯盟與併購", url: "https://lolopodcast.github.io/SMMC-LN12-Strategic-Aliance-vs.-M-A/" },
   { id: "W16", titleEn: "Final Term Project Evaluation", titleZh: "期末專題評量", url: "https://lolopodcast.github.io/Term-Project-Evaluation/" },
 ];
@@ -80,6 +84,18 @@ const dict = {
     brand: "SMMC",
     title: "國際策略管理",
     subtitle: "Strategic Management of Multinational Corporations",
+    login_title: "系統登入",
+    login_subtitle: "System Login",
+    school: "學校",
+    dept: "系級",
+    student_id: "學號",
+    name: "姓名",
+    password: "密碼",
+    login_btn: "登入系統",
+    logout: "登出",
+    require_name: "請輸入您的姓名",
+    require_pwd: "請輸入密碼",
+    pwd_error: "密碼錯誤，請重新輸入",
     nav_overview: "0. 課程總覽",
     nav_prev: "上一單元",
     nav_next: "下一單元",
@@ -101,6 +117,18 @@ const dict = {
     brand: "SMMC",
     title: "Strategic Mgmt of MNCs",
     subtitle: "國際策略管理",
+    login_title: "System Login",
+    login_subtitle: "系統登入",
+    school: "School",
+    dept: "Department",
+    student_id: "Student ID",
+    name: "Name",
+    password: "Password",
+    login_btn: "Sign In",
+    logout: "Logout",
+    require_name: "Name is required",
+    require_pwd: "Password is required",
+    pwd_error: "Incorrect password, please try again",
     nav_overview: "0. Course Overview",
     nav_prev: "Previous",
     nav_next: "Next",
@@ -130,6 +158,13 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [ttsState, setTtsState] = useState('idle');
   
+  // 登入狀態與資料
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [currentUser, setCurrentUser] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loginForm, setLoginForm] = useState({ school: '', dept: '', id: '', name: '', password: '' });
+  const [loginError, setLoginError] = useState("");
+
   const menuRef = useRef(null);
   const contentRef = useRef(null);
   const t = dict[lang];
@@ -216,6 +251,25 @@ function App() {
     }
   };
 
+  const handleLogin = (e) => {
+    e.preventDefault();
+    setLoginError("");
+    if (!loginForm.name.trim()) {
+      setLoginError(t.require_name);
+      return;
+    }
+    if (!loginForm.password) {
+      setLoginError(t.require_pwd);
+      return;
+    }
+    if (loginForm.password !== "proflolothebest") {
+      setLoginError(t.pwd_error);
+      return;
+    }
+    setCurrentUser(loginForm.name);
+    setIsLoggedIn(true);
+  };
+
   const navItems = [
     { idx: 0, label: t.nav_overview, icon: <IconLayout size={18} /> },
     ...courseModules.map((m, i) => ({
@@ -225,6 +279,75 @@ function App() {
     }))
   ];
 
+  /* 登入畫面 */
+  const renderLogin = () => (
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-[#f4f4f4] dark:bg-[#121212]">
+      <div className="absolute top-0 right-0 p-4 flex items-center gap-2 z-10">
+        <button onClick={() => setLang(l => l === 'zh' ? 'en' : 'zh')} className="px-2.5 py-1.5 text-xs sm:text-sm font-bold text-[#004030] bg-[#D8C3A5] hover:bg-white rounded-lg transition-colors shadow-sm">
+          {lang === 'zh' ? 'EN' : '中'}
+        </button>
+        <button onClick={() => setIsDark(!isDark)} className="p-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-slate-600 dark:text-[#D8C3A5] shadow-sm transition-colors">
+          {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
+        </button>
+      </div>
+      
+      <div className="w-full max-w-md bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden relative z-10 animate-fade-in">
+        <div className="bg-[#004030] p-8 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 -mt-6 -mr-6 opacity-10 text-white">
+            <IconGlobe size={120} />
+          </div>
+          <h1 className="text-3xl font-serif font-black text-[#D8C3A5] tracking-widest mb-2 relative z-10">{t.brand}</h1>
+          <p className="text-white/90 font-serif font-bold relative z-10">{t.login_title}</p>
+          <p className="text-[#D8C3A5]/70 text-sm font-sans relative z-10">{t.login_subtitle}</p>
+        </div>
+        
+        <form onSubmit={handleLogin} className="p-8 space-y-4">
+          {loginError && (
+            <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-600 dark:text-red-400 text-sm font-bold text-center">
+              {loginError}
+            </div>
+          )}
+          
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">{t.school}</label>
+              <input type="text" placeholder="暨大 / NCNU" value={loginForm.school} onChange={e => setLoginForm({...loginForm, school: e.target.value})} className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#004030] dark:focus:ring-[#D8C3A5] transition-all" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">{t.dept}</label>
+              <input type="text" placeholder="國企三 / IBS3" value={loginForm.dept} onChange={e => setLoginForm({...loginForm, dept: e.target.value})} className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#004030] dark:focus:ring-[#D8C3A5] transition-all" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">{t.student_id}</label>
+              <input type="text" placeholder="s115212087" value={loginForm.id} onChange={e => setLoginForm({...loginForm, id: e.target.value})} className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#004030] dark:focus:ring-[#D8C3A5] transition-all" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">{t.name} *</label>
+              <input type="text" placeholder="林書豪 / Jeremy Lin" value={loginForm.name} onChange={e => setLoginForm({...loginForm, name: e.target.value})} className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#004030] dark:focus:ring-[#D8C3A5] transition-all" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">{t.password} *</label>
+              <div className="relative">
+                <input type={showPassword ? "text" : "password"} placeholder="••••••••" value={loginForm.password} onChange={e => setLoginForm({...loginForm, password: e.target.value})} className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#004030] dark:focus:ring-[#D8C3A5] transition-all pr-12" />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
+                  {showPassword ? <IconEyeOff size={20} /> : <IconEye size={20} />}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2 space-y-3">
+            <button type="submit" className="w-full py-3 bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg hover:bg-[#002b20] dark:hover:bg-white shadow-md transition-all flex items-center justify-center gap-2">
+              <IconUser size={18} />
+              {t.login_btn}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+
+  /* 首頁總覽 */
   const renderOverview = () => (
     <div className="space-y-8 animate-fade-in">
       <div className="bg-gradient-to-br from-[#004030] to-[#006050] rounded-2xl p-8 sm:p-10 text-white shadow-lg relative overflow-hidden">
@@ -291,6 +414,7 @@ function App() {
     </div>
   );
 
+  /* SPA Iframe 畫面 */
   const renderIframeView = () => {
     const module = courseModules[activeModuleIndex - 1];
     return (
@@ -343,8 +467,13 @@ function App() {
     );
   };
 
+  // 渲染層邏輯：未登入顯示登入頁，登入後顯示主畫面
+  if (!isLoggedIn) return renderLogin();
+
+  /* 登入後主畫面 */
   return (
     <div className={`min-h-screen bg-[#f4f4f4] dark:bg-[#121212] font-sans flex flex-col pt-16`}>
+      {/* Header */}
       <header className="fixed top-0 left-0 right-0 h-16 z-50 bg-[#004030] flex items-center justify-between px-4 shadow-md">
         <div className="flex items-center gap-3">
           <div ref={menuRef} className="relative md:hidden">
@@ -382,7 +511,15 @@ function App() {
             </div>
           </button>
         </div>
+        
         <div className="flex items-center gap-1 sm:gap-2">
+          
+          {/* User Display (Desktop Only) */}
+          <div className="hidden md:flex items-center bg-[#002b20] px-3 py-1.5 rounded-lg mr-2 border border-[#D8C3A5]/20">
+            <IconUser size={16} className="text-[#D8C3A5] mr-2" />
+            <span className="text-[#D8C3A5] text-sm font-bold truncate max-w-[120px]">{currentUser}</span>
+          </div>
+
           <div className="flex items-center bg-black/20 rounded-lg mr-1 sm:mr-3 px-1">
             {ttsState === 'idle' && (
               <button onClick={() => handleTTS('play')} className="p-2 hover:text-white rounded-lg text-[#D8C3A5] transition-colors" title={t.audio_read}>
@@ -402,20 +539,33 @@ function App() {
               </>
             )}
           </div>
+          
           <button onClick={() => { setLang(l => l === 'zh' ? 'en' : 'zh'); handleTTS('stop'); }} className="px-2.5 py-1.5 text-xs sm:text-sm font-bold text-[#004030] bg-[#D8C3A5] hover:bg-white rounded-lg transition-colors shadow-sm">
             {lang === 'zh' ? 'EN' : '中'}
           </button>
+          
           <button onClick={() => setIsDark(!isDark)} className="p-2 hover:bg-white/10 rounded-lg text-[#D8C3A5] transition-colors">
             {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
           </button>
+          
           <div className="w-px h-5 bg-[#D8C3A5]/30 mx-1"></div>
+          
+          {/* Home Button */}
           <button onClick={() => { setActiveModuleIndex(0); window.scrollTo({ top: 0, behavior: 'smooth' }); handleTTS('stop'); }} className="p-2 hover:bg-white/10 rounded-lg text-[#D8C3A5] transition-colors" title={lang === 'zh' ? '回首頁' : 'Home'}>
             <IconHome size={20} />
+          </button>
+          
+          {/* Logout Button */}
+          <button onClick={() => { setIsLoggedIn(false); setLoginForm({...loginForm, password: ''}); handleTTS('stop'); }} className="p-2 hover:bg-white/10 rounded-lg text-red-400 hover:text-red-300 transition-colors ml-1" title={t.logout}>
+            <IconLogOut size={20} />
           </button>
         </div>
       </header>
 
+      {/* Body Section */}
       <div className="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 gap-8">
+        
+        {/* Sidebar Nav (Desktop) */}
         <aside className="hidden md:flex flex-col w-72 shrink-0">
           <nav className="sticky top-24 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col max-h-[calc(100vh-8rem)]">
             <div className="p-4 bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700 font-serif font-bold text-slate-800 dark:text-slate-200">
@@ -442,9 +592,11 @@ function App() {
           </nav>
         </aside>
 
+        {/* Main Content */}
         <main className="flex-1 min-w-0" ref={contentRef}>
           {activeModuleIndex === 0 ? renderOverview() : renderIframeView()}
           
+          {/* Bottom Nav Buttons for SPA */}
           {activeModuleIndex > 0 && (
             <div className="mt-8 flex justify-between items-center pt-6 border-t border-slate-300 dark:border-slate-700">
               <button 
@@ -465,6 +617,7 @@ function App() {
         </main>
       </div>
 
+      {/* Footer */}
       <footer className="h-10 bg-[#004030] flex items-center justify-between px-4 sm:px-6 shrink-0 border-t border-[#002b20]">
         <span className="text-[#D8C3A5]/70 text-[10px] sm:text-xs font-sans">
           {t.date} · {t.copyright}
