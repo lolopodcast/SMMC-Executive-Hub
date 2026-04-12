@@ -348,13 +348,20 @@ function App() {
       
       const voices = window.speechSynthesis.getVoices();
       if (lang === 'zh') {
-        const zhVoice = voices.find(v => v.lang === 'zh-TW' || v.lang.startsWith('zh'));
+        // 優先尋找 Taiwan Yating (微軟雅婷)，若無則依序退回 zh-TW 或一般中文
+        const zhVoice = voices.find(v => v.name.toLowerCase().includes('yating') || v.name.includes('雅婷'))
+                     || voices.find(v => v.lang === 'zh-TW' || v.lang.toLowerCase() === 'zh-tw')
+                     || voices.find(v => v.lang.startsWith('zh'));
         if (zhVoice) utterance.voice = zhVoice;
         utterance.lang = 'zh-TW';
       } else {
-        const enVoice = voices.find(v => v.lang === 'en-US' || v.lang.startsWith('en'));
+        // 優先尋找 British-Male (英國男聲：含 Male, Mac內建Daniel 或 Win內建George)，若無則依序退回 en-GB 或一般英文
+        const enVoice = voices.find(v => (v.lang === 'en-GB' || v.lang.toLowerCase() === 'en-gb') && v.name.toLowerCase().includes('male'))
+                     || voices.find(v => v.name.includes('Daniel') || v.name.includes('George'))
+                     || voices.find(v => v.lang === 'en-GB' || v.lang.toLowerCase() === 'en-gb')
+                     || voices.find(v => v.lang.startsWith('en'));
         if (enVoice) utterance.voice = enVoice;
-        utterance.lang = 'en-US';
+        utterance.lang = 'en-GB'; // 設定為英國腔語系標籤
       }
       
       utterance.onend = () => setTtsState('idle');
