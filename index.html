@@ -202,14 +202,23 @@ const TOTAL_MODULES = courseModules.length + 1;
 function App() {
   const [lang, setLang] = useState('zh');
   const [isDark, setIsDark] = useState(false);
-  const [activeModuleIndex, setActiveModuleIndex] = useState(0);
+  
+  // 利用 sessionStorage 記住當前單元，重新整理不會跳回首頁
+  const [activeModuleIndex, setActiveModuleIndex] = useState(() => {
+    return parseInt(sessionStorage.getItem('smmc_active_module')) || 0;
+  });
+  
   const [menuOpen, setMenuOpen] = useState(false);
   const [ttsState, setTtsState] = useState('idle');
   const [toastMsg, setToastMsg] = useState(null);
   
-  // 登入狀態與資料
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [currentUser, setCurrentUser] = useState("");
+  // 登入狀態與資料：初始化時先檢查 sessionStorage
+  const [isLoggedIn, setIsLoggedIn] = useState(() => {
+    return sessionStorage.getItem('smmc_logged_in') === 'true';
+  });
+  const [currentUser, setCurrentUser] = useState(() => {
+    return sessionStorage.getItem('smmc_current_user') || "";
+  });
   const [showPassword, setShowPassword] = useState(false);
   const [loginForm, setLoginForm] = useState({ school: '', dept: '', id: '', name: '', password: '' });
   const [loginError, setLoginError] = useState("");
@@ -268,6 +277,13 @@ function App() {
   }, [lang]); // 依賴 lang 確保 Toast 語言一致
 
   useEffect(() => { document.documentElement.classList.toggle('dark', isDark); }, [isDark]);
+
+  // 當單元切換時，同步存入 sessionStorage
+  useEffect(() => {
+    sessionStorage.setItem('smmc_active_module', activeModuleIndex);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    handleTTS('stop');
+  }, [activeModuleIndex]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -374,9 +390,11 @@ function App() {
       return;
     }
     
-    // 將淨化過後的姓名存入全域狀態
+    // 將淨化過後的姓名存入全域狀態與 sessionStorage
     setCurrentUser(sanitizedForm.name);
     setIsLoggedIn(true);
+    sessionStorage.setItem('smmc_logged_in', 'true');
+    sessionStorage.setItem('smmc_current_user', sanitizedForm.name);
   };
 
   const navItems = [
@@ -582,6 +600,7 @@ function App() {
             className="absolute inset-0 w-full h-full border-0 relative z-10 bg-white"
             title={module.titleEn}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads"
             allowFullScreen
           ></iframe>
         </div>
@@ -678,7 +697,16 @@ function App() {
           </button>
           
           {/* Logout Button */}
-          <button onClick={() => { setIsLoggedIn(false); setLoginForm({...loginForm, password: ''}); handleTTS('stop'); }} className="p-2 hover:bg-white/10 rounded-lg text-red-400 hover:text-red-300 transition-colors ml-1" title={t.logout}>
+          <button onClick={() => { 
+            setIsLoggedIn(false); 
+            setCurrentUser("");
+            setLoginForm({...loginForm, password: ''}); 
+            handleTTS('stop'); 
+            sessionStorage.removeItem('smmc_logged_in');
+            sessionStorage.removeItem('smmc_current_user');
+            sessionStorage.removeItem('smmc_active_module');
+            setActiveModuleIndex(0);
+          }} className="p-2 hover:bg-white/10 rounded-lg text-red-400 hover:text-red-300 transition-colors ml-1" title={t.logout}>
             <IconLogOut size={20} />
           </button>
         </div>
